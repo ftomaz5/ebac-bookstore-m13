@@ -1,6 +1,6 @@
 from rest_framework.routers import SimpleRouter
 
-from .views import CategoryViewSet, ProductViewSet
+from .viewsets import CategoryViewSet, ProductViewSet
 
 router = SimpleRouter()
 router.register("categories", CategoryViewSet)

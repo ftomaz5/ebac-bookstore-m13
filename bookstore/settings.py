@@ -34,6 +34,8 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    "product",
+    "order",
     "catalog.apps.CatalogConfig",
     "rest_framework",
     'django.contrib.admin',
