@@ -127,3 +127,17 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# Keep list response sizes consistent across the three ViewSets.
+REST_FRAMEWORK = {
+    "DEFAULT_PAGINATION_CLASS": "bookstore.pagination.BookstorePagination",
+    "PAGE_SIZE": 5,
+}
+
+# Development only, explicitly enabled and restricted to loopback clients.
+DEBUG_TOOLBAR_ENABLED = DEBUG and os.environ.get("BOOKSTORE_DEBUG_TOOLBAR") == "1"
+if DEBUG_TOOLBAR_ENABLED:
+    INSTALLED_APPS += ["debug_toolbar"]
+    MIDDLEWARE.insert(1, "debug_toolbar.middleware.DebugToolbarMiddleware")
+    INTERNAL_IPS = ["127.0.0.1", "::1"]
