@@ -6,3 +6,8 @@ dependencies = ["django (>=5.2,<6)", "djangorestframework (>=3.18.3,<4.0.0)"]
 
 [tool.poetry]
 package-mode = false
+
+[dependency-groups]
+dev = [
+    "django-debug-toolbar (>=6.2,<7)"
+]

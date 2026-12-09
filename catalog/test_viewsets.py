@@ -25,7 +25,8 @@ class BookstoreViewSetTests(APITestCase):
             with self.subTest(route=name):
                 response = self.client.get(reverse(name))
                 self.assertEqual(response.status_code, 200)
-                self.assertEqual(response.json()[0]["id"], item.pk)
+                self.assertEqual(response.json()["count"], 1)
+                self.assertEqual(response.json()["results"][0]["id"], item.pk)
 
     def test_creates_category(self):
         self.client.force_authenticate(self.user)
