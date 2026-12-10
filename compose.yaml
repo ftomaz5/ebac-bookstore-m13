@@ -1,6 +1,8 @@
 services:
   db:
     image: postgres:17-alpine
+    networks:
+      - bookstore_net
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-bookstore}
       POSTGRES_USER: ${POSTGRES_USER:-bookstore}
@@ -15,6 +17,8 @@ services:
 
   web:
     build: .
+    networks:
+      - bookstore_net
     environment:
       POSTGRES_HOST: db
       POSTGRES_DB: ${POSTGRES_DB:-bookstore}
@@ -25,6 +29,10 @@ services:
     depends_on:
       db:
         condition: service_healthy
+
+networks:
+  bookstore_net:
+    driver: bridge
 
 volumes:
   postgres_data:

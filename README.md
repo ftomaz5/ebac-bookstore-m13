@@ -84,3 +84,16 @@ docker compose down
 
 Sem POSTGRES_HOST, a execucao isolada (Modulo 19) continua usando SQLite.
 A configuracao do Compose e para desenvolvimento local.
+
+## Modulo 21: rede dedicada no Docker Compose
+
+Os servicos web e db usam a rede bridge bookstore_net, criada pelo Compose.
+O Bookstore encontra o PostgreSQL pelo nome db, sem depender de um IP fixo.
+A porta do PostgreSQL continua sem publicacao no host.
+
+Com os servicos iniciados como no modulo anterior, confira a rede e rode os testes:
+
+~~~powershell
+docker compose config --networks
+docker compose exec web python manage.py test
+~~~
