@@ -37,3 +37,26 @@ preservados no banco, mas nao aparecem na API. Nao publique tokens reais.
 Use HTTPS fora do ambiente local.
 
 Rode poetry run python manage.py test para verificar as permissoes e a paginacao.
+
+## Modulo 19: Bookstore no Docker
+
+Na raiz do projeto, com o Docker Desktop em execucao:
+
+~~~powershell
+docker build -t ebac-bookstore-m19:1.0 .
+docker run --rm -p 127.0.0.1:8003:8000 ebac-bookstore-m19:1.0
+~~~
+
+Abra http://127.0.0.1:8003/api/products/ para consultar produtos sem login.
+O container aplica as migracoes ao iniciar, usa SQLite dentro do proprio
+container e descarta esse banco quando removido. E um ambiente de estudo:
+nao exponha o servidor de desenvolvimento na internet.
+
+Para rodar os testes dentro da imagem:
+
+~~~powershell
+docker run --rm ebac-bookstore-m19:1.0 python manage.py test
+~~~
+
+Referencia: [Dockerfile para EBAC](https://gist.github.com/havokkmorands/b96edb3a81d836d6bd4926511a1742b3).
+A imagem usa Python 3.12 para respeitar a faixa definida no pyproject.toml.
