@@ -97,3 +97,29 @@ Com os servicos iniciados como no modulo anterior, confira a rede e rode os test
 docker compose config --networks
 docker compose exec web python manage.py test
 ~~~
+
+## Modulo 22: integracao continua no GitHub Actions
+
+Ao abrir ou atualizar um pull request, a integracao continua valida
+o Django e as migracoes, roda os testes com SQLite, gera cobertura
+e constroi a imagem do Bookstore sem publica-la. O arquivo coverage.xml
+fica disponivel no artefato cobertura-bookstore da execucao no GitHub.
+
+Em um workflow separado, o Ruff analisa o Python e mostra problemas
+como anotacoes no GitHub. A revisao automatica ajuda a revisao humana,
+mas nao a substitui. Nenhum workflow precisa de segredos do repositorio.
+
+A aula tambem demonstra o [CodeFactor](https://docs.codefactor.io/common-tasks/pull-requests/).
+Ele e uma integracao externa: para usar suas verificacoes no PR, o dono precisa
+conectar e autorizar somente este repositorio. Nao esta habilitado por estes
+arquivos. O Ruff ja fornece verificacoes sem conectar a conta a outro servico.
+O relatorio de cobertura tambem fica no GitHub, sem envio ao Codecov.
+
+~~~powershell
+poetry install --with dev
+poetry run python -m pip install coverage==7.18.0 ruff==0.17.6
+poetry run python -m ruff check --select E4,E7,E9,F .
+poetry run python -m coverage run --source=bookstore,catalog,order,product --omit='*/migrations/*,*/test*.py,*/tests.py' manage.py test
+poetry run python -m coverage report
+poetry run python -m coverage xml
+~~~
