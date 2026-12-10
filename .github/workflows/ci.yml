@@ -51,3 +51,38 @@ jobs:
           persist-credentials: false
       - name: Construir imagem sem publicar
         run: docker build --tag bookstore:ci .
+  deploy-heroku:
+    name: Deploy Heroku
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.HEROKU_DEPLOY_ENABLED == 'true'
+    needs: [tests, build]
+    environment: heroku-production
+    concurrency:
+      group: bookstore-heroku-production
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Publicar a revisao aprovada no Heroku
+        env:
+          HEROKU_APP_NAME: ${{ vars.HEROKU_APP_NAME }}
+          HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$HEROKU_APP_NAME" =~ ^[a-z][a-z0-9-]{2,29}$ || -z "$HEROKU_API_KEY" ]]; then
+            echo "Configure HEROKU_APP_NAME e HEROKU_API_KEY no ambiente heroku-production."
+            exit 1
+          fi
+          umask 077
+          askpass="$(mktemp)"
+          trap 'rm -f "$askpass"' EXIT
+          cat > "$askpass" <<'SCRIPT'
+          #!/bin/sh
+          printf '%s\n' "$HEROKU_API_KEY"
+          SCRIPT
+          chmod 700 "$askpass"
+          GIT_ASKPASS="$askpass" GIT_TERMINAL_PROMPT=0 git -c credential.helper= push \
+            "https://heroku@git.heroku.com/${HEROKU_APP_NAME}.git" HEAD:refs/heads/main
