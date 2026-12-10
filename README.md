@@ -60,3 +60,27 @@ docker run --rm ebac-bookstore-m19:1.0 python manage.py test
 
 Referencia: [Dockerfile para EBAC](https://gist.github.com/havokkmorands/b96edb3a81d836d6bd4926511a1742b3).
 A imagem usa Python 3.12 para respeitar a faixa definida no pyproject.toml.
+
+## Modulo 20: Bookstore e PostgreSQL com Docker Compose
+
+Na raiz do projeto, crie um arquivo .env (nao versionado) usando o modelo:
+
+~~~powershell
+Copy-Item .env.example .env
+notepad .env
+docker compose up --build -d --wait
+~~~
+
+Preencha POSTGRES_PASSWORD com uma senha local antes de executar o Compose.
+Abra http://127.0.0.1:8004/api/products/ (ou a porta em BOOKSTORE_PORT).
+O Bookstore aplica as migracoes ao iniciar, depois que o PostgreSQL estiver
+pronto. O banco nao publica porta no Windows, e o volume postgres_data
+preserva os dados quando o ambiente e desligado.
+
+~~~powershell
+docker compose exec web python manage.py test
+docker compose down
+~~~
+
+Sem POSTGRES_HOST, a execucao isolada (Modulo 19) continua usando SQLite.
+A configuracao do Compose e para desenvolvimento local.
