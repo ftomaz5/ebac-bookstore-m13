@@ -16,9 +16,15 @@ Including another URLconf
 """
 from django.conf import settings
 from django.contrib import admin
+from django.http import JsonResponse
 from django.urls import include, path
 
+def healthz(request):
+    return JsonResponse({"status": "ok"})
+
+
 urlpatterns = [
+    path("healthz/", healthz, name="healthz"),
     path("api/", include("product.urls")),
     path("api/", include("order.urls")),
     path('admin/', admin.site.urls),

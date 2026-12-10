@@ -1,4 +1,4 @@
-"""Production settings for a Heroku Cedar app."""
+"""Production settings for the Bookstore."""
 import os
 
 import dj_database_url
@@ -10,7 +10,7 @@ from .settings import BASE_DIR, MIDDLEWARE as BASE_MIDDLEWARE
 DEBUG = False
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 ALLOWED_HOSTS = [
-    host.strip() for host in os.environ["DJANGO_ALLOWED_HOSTS"].split(",") if host.strip()
+    host.strip() for host in (os.environ.get("DJANGO_ALLOWED_HOSTS") or os.environ.get("RENDER_EXTERNAL_HOSTNAME", "")).split(",") if host.strip()
 ]
 if not ALLOWED_HOSTS or any(host.startswith(".") or "*" in host for host in ALLOWED_HOSTS):
     raise ImproperlyConfigured("DJANGO_ALLOWED_HOSTS must list explicit host names.")
@@ -38,6 +38,7 @@ STORAGES = {
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_SSL_REDIRECT = True
+SECURE_REDIRECT_EXEMPT = [r"^healthz/$"]
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 SECURE_HSTS_SECONDS = 86400

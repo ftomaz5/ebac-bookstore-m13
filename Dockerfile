@@ -16,6 +16,7 @@ COPY bookstore/ bookstore/
 COPY catalog/ catalog/
 COPY product/ product/
 COPY order/ order/
+COPY scripts/start-render.sh /app/start-render.sh
 
 USER bookstore
 EXPOSE 8000
