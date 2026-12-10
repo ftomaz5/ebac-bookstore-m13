@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     "order",
     "catalog.apps.CatalogConfig",
     "rest_framework",
+    "rest_framework.authtoken",
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
