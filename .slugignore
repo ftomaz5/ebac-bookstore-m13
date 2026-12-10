@@ -1,0 +1,6 @@
+.github/
+.env
+.env.*
+.venv/
+db.sqlite3
+coverage.xml

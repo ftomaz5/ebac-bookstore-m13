@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ebac-bookstore-m23
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeployTrigger: "off"
+    healthCheckPath: /healthz/
+    dockerCommand: sh /app/start-render.sh
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: bookstore.settings_production
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
